@@ -91,6 +91,7 @@ signers.remove(signer2)
 delayMap = {14:[signer1],18:[signer2],22:signers[:]}
 ```
 通过下面字典验证 blockNumber = 12345 的规则是，如果 miner = D 则出块时间不能小于 14 秒，如果 miner = E 则不能小于18秒，否则不能小于22秒
+
 ||首选|替补|其他|
 -:|:-:|:-:|:-:|
 时间|14秒|18秒|22秒|
