@@ -12,7 +12,11 @@
 
 ### reg 注册接口
 
-向合约发送交易, txData = hex("reg,{name},{symbol}") , 并且需要支付 99uxgk 
+向合约发送交易, `txData = hex("reg,{name},{symbol}")` ，需满足如下约定：
+
+* 注册费 `99uxgk`
+* name 不能超过 20byte , 只允许字母和数字组合, 不区分大小写
+* symbol 不能超过 12byte , 只允许字母和数字组合, 不区分大小写
 
 __例如：想要注册名称为 `Hello` 符号为 `World` 的 Token 可以发送如下交易__
 
