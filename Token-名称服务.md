@@ -4,10 +4,32 @@
 >
 >例如 `name = tether , symbol = usdt` 的 Token 在部署之前，需要先在名称服务上注册 name & symbol ，然后才有权部署 usdt token 
 
-## 接口说明
+## 使用说明
 
-### reg 注册
+服务以合约形式存在，主要对外提供注册和查询功能；
 
-### bind 绑定
+* 合约地址：`0x0000000000000000000000000000000000000222`
 
-### whois 查询
+### reg 注册接口
+
+向合约发送交易, txData = hex("reg,{name},{symbol}") , 并且需要支付 99uxgk 
+
+__例如：想要注册名称为 `Hello` 符号为 `World` 的 Token 可以发送如下交易__
+
+```golang
+//hex("reg,Hello,World") = "0x7265672c48656c6c6f2c576f726c64"
+tx = {
+    from:owner, 
+    to:"0x0000000000000000000000000000000000000222",
+    value:web3.toWei(99),
+    data:"0x7265672c48656c6c6f2c576f726c64"
+}
+eth.sendTranscantion(tx)
+```
+
+
+
+
+### whois 查询接口
+
+### bind 绑定接口
