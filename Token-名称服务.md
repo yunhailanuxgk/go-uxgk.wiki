@@ -36,4 +36,43 @@ eth.sendTranscantion(tx)
 
 ### whois 查询接口
 
+向合约发送查询请求需满足如下约定
+
+直接调用 `eth_call` 接口 `data = hex("whois,{name},{symbol}")`
+
+__例如：查询 name=Hello symbol=World 的注册信息__
+
+* input
+
+```json
+// hex("whois, Hello,World") = "0x77686f69732c48656c6c6f2c576f726c64"
+{
+  "jsonrpc": "2.0",
+  "method": "eth_call",
+  "params": [
+    {
+      "to": "0x0000000000000000000000000000000000000222",
+      "data": "0x77686f69732c48656c6c6f2c576f726c64"
+    },
+    "pending"
+  ],
+  "id": 1
+}
+```
+
+* output
+
+```json
+{
+	"jsonrpc": "2.0",
+	"id": 1,
+	"result": "0x000000000000000000000000bf1736a65f8beadd71b321be585fd883503fdeaa000000000000000000000000143084accd6472ad502b59c3197f9ed5f797b966"
+}
+```
+
+
 ### bind 绑定接口
+
+部署 erc20 合约时，使用了正确的 name 和 symbol 时，绑定关系会自动建立，
+
+绑定费 `100uxgk` 会在绑定成功时自动扣除.
